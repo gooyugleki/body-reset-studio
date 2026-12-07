@@ -1,0 +1,4 @@
+# Netlify の設定：public フォルダの中身をそのまま公開する（ビルド処理なし）
+[build]
+  publish = "public"
+  command = ""
