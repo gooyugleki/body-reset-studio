@@ -190,6 +190,59 @@
     });
   }
 
+  /* --- 制作解説ページの目次：パソコンでは開いておく／今読んでいる章を示す／目次へ戻るボタン --- */
+  var toc = document.querySelector('.cs-toc');
+  if (toc) {
+    var tocDetails = toc.querySelector('details');
+    var wide = window.matchMedia('(min-width: 1024px)');
+    if (wide.matches) tocDetails.open = true;
+
+    // 目次へ戻ったときは、閉じていても開いて見せる
+    document.querySelectorAll('a[href="#toc"]').forEach(function (a) {
+      a.addEventListener('click', function () { tocDetails.open = true; });
+    });
+
+    var tocLinks = {};
+    toc.querySelectorAll('.cs-toc__link').forEach(function (a) { tocLinks[a.getAttribute('href').slice(1)] = a; });
+    var chapters = Array.prototype.filter.call(document.querySelectorAll('.cs-title[id]'), function (h) { return tocLinks[h.id]; });
+    var setCurrent = function (id) {
+      Object.keys(tocLinks).forEach(function (key) {
+        if (key === id) tocLinks[key].setAttribute('aria-current', 'location');
+        else tocLinks[key].removeAttribute('aria-current');
+      });
+    };
+    // 画面の上から 1/3 の位置を通り過ぎた最後の章を「今読んでいる章」とする
+    var updateCurrent = function () {
+      var line = window.innerHeight / 3;
+      var current = null;
+      chapters.forEach(function (h) { if (h.getBoundingClientRect().top <= line) current = h.id; });
+      setCurrent(current);
+    };
+    if ('IntersectionObserver' in window && chapters.length) {
+      var chapterObserver = new IntersectionObserver(updateCurrent, { rootMargin: '0px 0px -66% 0px' });
+      chapters.forEach(function (h) { chapterObserver.observe(h); });
+      updateCurrent();
+      // End キーなどで大きく飛んだときは見出しの出入りが起きないことがあるため、スクロールの終わりにも確かめる
+      var ticking = false;
+      window.addEventListener('scroll', function () {
+        if (ticking) return;
+        ticking = true;
+        window.requestAnimationFrame(function () { ticking = false; updateCurrent(); });
+      }, { passive: true });
+    }
+
+    // 目次が画面の上に流れたら、右下に「目次へ戻る」ボタンを出す
+    var toTop = document.querySelector('.cs-totop');
+    if (toTop && 'IntersectionObserver' in window) {
+      new IntersectionObserver(function (entries) {
+        var e = entries[0];
+        toTop.classList.toggle('is-shown', !e.isIntersecting && e.boundingClientRect.top < 0);
+      }).observe(toc);
+    } else if (toTop) {
+      toTop.classList.add('is-shown');
+    }
+  }
+
   /* --- コピーライトの年 --- */
   var thisYear = String(new Date().getFullYear());
   document.querySelectorAll('.js-year').forEach(function (el) { el.textContent = thisYear; });

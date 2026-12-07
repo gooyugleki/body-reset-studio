@@ -1011,6 +1011,65 @@ a:focus-visible, button:focus-visible, summary:focus-visible { outline: 2px soli
 
 .cs-back { margin-top: 56px; text-align: center; }
 
+/* 3行まとめ（ページ冒頭の要点） */
+.cs-summary { max-width: 760px; margin: 48px auto 0; padding: 28px 24px; text-align: left; background: var(--c-sand); border-radius: var(--radius); border-top: 3px solid var(--c-terra); }
+@media (min-width: 768px) { .cs-summary { padding: 36px 44px; } }
+.cs-summary__title { display: flex; align-items: baseline; gap: 14px; font-family: var(--f-serif); font-weight: 500; font-size: 18px; letter-spacing: .06em; }
+.cs-summary__en { font-family: var(--f-en); font-size: 13px; letter-spacing: .2em; color: var(--c-terra-text); }
+.cs-summary__list { margin-top: 20px; display: grid; gap: 18px; }
+.cs-summary__item { display: grid; gap: 6px; }
+@media (min-width: 640px) { .cs-summary__item { grid-template-columns: 72px 1fr; gap: 20px; align-items: baseline; } }
+.cs-summary__label {
+  width: fit-content; padding: 2px 12px; border-radius: var(--radius-pill);
+  font-size: 12px; font-weight: 500; letter-spacing: .1em; color: var(--c-white); background: var(--c-forest);
+}
+.cs-summary__text { line-height: 1.9; color: rgba(58, 53, 48, .9); }
+.cs-summary + .cs-meta { margin-top: 40px; }
+
+/* 目次（スマホは折りたたみ、パソコンは開いて2列） */
+.cs-toc { max-width: 760px; margin: 40px auto 0; text-align: left; scroll-margin-top: 24px; }
+.cs-toc__details { border: 1px solid var(--c-beige); border-radius: var(--radius); background: var(--c-white); }
+.cs-toc__summary {
+  display: flex; align-items: center; gap: 12px; padding: 16px 20px; cursor: pointer; list-style: none;
+}
+.cs-toc__summary::-webkit-details-marker { display: none; }
+.cs-toc__summary::after {
+  content: ""; width: 8px; height: 8px; margin-left: auto; border-right: 1.5px solid var(--c-taupe); border-bottom: 1.5px solid var(--c-taupe);
+  transform: translateY(-3px) rotate(45deg); transition: transform .3s;
+}
+.cs-toc__details[open] > .cs-toc__summary::after { transform: translateY(2px) rotate(-135deg); }
+.cs-toc__heading { font-family: var(--f-serif); font-weight: 500; font-size: 17px; letter-spacing: .1em; }
+.cs-toc__count { font-size: 12px; color: var(--c-taupe); }
+.cs-toc__list { padding: 4px 20px 16px; display: grid; border-top: 1px solid var(--c-beige); }
+@media (min-width: 1024px) { .cs-toc__list { grid-template-columns: 1fr 1fr; column-gap: 32px; grid-auto-flow: column; grid-template-rows: repeat(5, auto); } }
+.cs-toc__link {
+  display: flex; align-items: baseline; gap: 14px; padding: 11px 0; border-bottom: 1px dashed var(--c-beige);
+  font-size: 14px; line-height: 1.6; transition: color .3s;
+}
+.cs-toc__link:hover { color: var(--c-terra-text); }
+.cs-toc__num { flex-shrink: 0; width: 22px; font-family: var(--f-en); font-size: 16px; color: var(--c-terra-text); }
+/* 今読んでいる章 */
+.cs-toc__link[aria-current] { color: var(--c-terra-text); font-weight: 500; }
+.cs-toc__link[aria-current] .cs-toc__text { text-decoration: underline; text-underline-offset: 4px; text-decoration-thickness: 1px; }
+
+/* 目次のリンク先：固定ヘッダーの下に、章番号まで見えるように */
+.cs-title[id] { scroll-margin-top: 72px; }
+
+/* 目次へ戻るボタン（右下）。LPの固定予約ボタンはこのページにはない */
+.cs-totop {
+  position: fixed; right: max(16px, env(safe-area-inset-right)); bottom: calc(16px + env(safe-area-inset-bottom)); z-index: 40;
+  width: 56px; height: 56px; border-radius: 50%;
+  display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px;
+  color: var(--c-ink); background: rgba(250, 247, 242, .96); border: 1px solid var(--c-beige); box-shadow: 0 8px 24px -12px rgba(58, 53, 48, .45);
+  opacity: 0; visibility: hidden; transform: translateY(8px);
+  transition: opacity .3s, transform .3s, visibility 0s linear .3s, background-color .3s;
+}
+.cs-totop.is-shown { opacity: 1; visibility: visible; transform: none; transition: opacity .3s, transform .3s, visibility 0s, background-color .3s; }
+.cs-totop:hover { background: var(--c-white); }
+.cs-totop svg { width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-width: 1.5; stroke-linecap: round; stroke-linejoin: round; }
+.cs-totop__text { font-size: 10px; letter-spacing: .1em; line-height: 1; }
+@media (min-width: 1024px) { .cs-totop { right: 32px; bottom: 32px; } }
+
 /* 改善の前後比較 */
 .cs-compare { margin-top: 24px; display: grid; grid-template-columns: 1fr 1fr; gap: 16px; max-width: 640px; margin-inline: auto; }
 @media (min-width: 768px) { .cs-compare { gap: 40px; } }

@@ -28,16 +28,16 @@
 
   <!-- fonts:start（tools/subset-fonts.js が自動で書き換える範囲） -->
   <style>
-    @font-face { font-family: "Zen Kaku Gothic New"; font-style: normal; font-weight: 400; font-display: swap; src: url("assets/fonts/zen-kaku-gothic-new-400.2c9777d5bd.woff2") format("woff2"); }
-    @font-face { font-family: "Zen Kaku Gothic New"; font-style: normal; font-weight: 500; font-display: swap; src: url("assets/fonts/zen-kaku-gothic-new-500.6aa15b70ba.woff2") format("woff2"); }
-    @font-face { font-family: "Shippori Mincho"; font-style: normal; font-weight: 500; font-display: swap; src: url("assets/fonts/shippori-mincho-500.90c4c2f2ab.woff2") format("woff2"); }
+    @font-face { font-family: "Zen Kaku Gothic New"; font-style: normal; font-weight: 400; font-display: swap; src: url("assets/fonts/zen-kaku-gothic-new-400.6b0ab27d9f.woff2") format("woff2"); }
+    @font-face { font-family: "Zen Kaku Gothic New"; font-style: normal; font-weight: 500; font-display: swap; src: url("assets/fonts/zen-kaku-gothic-new-500.7867619070.woff2") format("woff2"); }
+    @font-face { font-family: "Shippori Mincho"; font-style: normal; font-weight: 500; font-display: swap; src: url("assets/fonts/shippori-mincho-500.17d45a31fd.woff2") format("woff2"); }
     @font-face { font-family: "Cormorant Garamond"; font-style: normal; font-weight: 400; font-display: swap; src: url("assets/fonts/cormorant-garamond-400.f4138ac301.woff2") format("woff2"); }
     @font-face { font-family: "Cormorant Garamond"; font-style: normal; font-weight: 500; font-display: swap; src: url("assets/fonts/cormorant-garamond-500.97ab53c9b3.woff2") format("woff2"); }
     @font-face { font-family: "Cormorant Garamond"; font-style: italic; font-weight: 400; font-display: swap; src: url("assets/fonts/cormorant-garamond-400i.6382d76e71.woff2") format("woff2"); }
   </style>
   <!-- fonts:end -->
-  <link rel="stylesheet" href="assets/css/style.css?v=20261207-3">
-  <script src="assets/js/main.js?v=20261207-3" defer></script>
+  <link rel="stylesheet" href="assets/css/style.css?v=20261207-4">
+  <script src="assets/js/main.js?v=20261207-4" defer></script>
 </head>
 
 <body>
@@ -64,6 +64,25 @@
           <img src="assets/images/case/mockup.webp" alt="パソコンとスマートフォンで表示した体験予約LPのファーストビュー" width="1600" height="900">
         </figure>
 
+        <!-- 3行まとめ：忙しい読み手が、ここだけ読めば全体がわかるように（数字は本文の記述と一致させる） -->
+        <section class="cs-summary" aria-labelledby="cs-summary-title">
+          <h2 id="cs-summary-title" class="cs-summary__title"><span class="cs-summary__en">SUMMARY</span>3行まとめ</h2>
+          <dl class="cs-summary__list">
+            <div class="cs-summary__item">
+              <dt class="cs-summary__label">課題</dt>
+              <dd class="cs-summary__text">新規予約のほとんどを予約サイトに頼り、掲載料と手数料が重い。自社のLPとLINE公式アカウントから、直接予約を集めたい（想定したクライアントの課題）。</dd>
+            </div>
+            <div class="cs-summary__item">
+              <dt class="cs-summary__label">打ち手</dt>
+              <dd class="cs-summary__text">予約をためらう「4つの壁」に、LPの各パーツで1つずつ答える構成に。スマホでは料金入りの予約ボタンを画面下に固定し、フォームは空き枠を選ぶだけで日時が入ります。</dd>
+            </div>
+            <div class="cs-summary__item">
+              <dt class="cs-summary__label">品質</dt>
+              <dd class="cs-summary__text">Lighthouse（モバイル）で計測しながら改善し、Performance は 97 → 99。別のAIのレビューを4回受けて指摘を根拠で採否判断し、公開後の見直しは修正前後の画面で比べています。</dd>
+            </div>
+          </dl>
+        </section>
+
         <dl class="cs-meta">
           <div class="cs-meta__row"><dt>案件</dt><dd>架空の店舗による自主制作（ポートフォリオ）</dd></div>
           <div class="cs-meta__row"><dt>目的</dt><dd>初回体験（3,980円・約90分）の予約獲得</dd></div>
@@ -73,6 +92,25 @@
           <div class="cs-meta__row"><dt>画像</dt><dd>画像生成AIで作成（構図・トーンを指定するプロンプトを設計）。本番では、クライアントの店舗・トレーナーを撮影した写真に差し替える想定です</dd></div>
           <div class="cs-meta__row"><dt>対応</dt><dd>スマートフォン・タブレット・パソコン</dd></div>
         </dl>
+
+        <!-- 目次：スマホでは折りたたみ、パソコンでは開いた状態で表示（main.js）。今読んでいる章に印が付く -->
+        <nav id="toc" class="cs-toc" aria-label="目次">
+          <details class="cs-toc__details">
+            <summary class="cs-toc__summary"><span class="cs-toc__heading">目次</span><span class="cs-toc__count">全10章</span></summary>
+            <ol class="cs-toc__list">
+              <li><a class="cs-toc__link" href="#ch01"><span class="cs-toc__num">01</span><span class="cs-toc__text">誰の、どんな迷いを解くか</span></a></li>
+              <li><a class="cs-toc__link" href="#ch02"><span class="cs-toc__num">02</span><span class="cs-toc__text">何を成果とするか（KPIの想定）</span></a></li>
+              <li><a class="cs-toc__link" href="#ch03"><span class="cs-toc__num">03</span><span class="cs-toc__text">読む順番で、気持ちを動かす</span></a></li>
+              <li><a class="cs-toc__link" href="#ch04"><span class="cs-toc__num">04</span><span class="cs-toc__text">「整う」を、色と余白で表す</span></a></li>
+              <li><a class="cs-toc__link" href="#ch05"><span class="cs-toc__num">05</span><span class="cs-toc__text">誤解を生まない言葉を選ぶ</span></a></li>
+              <li><a class="cs-toc__link" href="#ch06"><span class="cs-toc__num">06</span><span class="cs-toc__text">誰にとっても、速く、使いやすく</span></a></li>
+              <li><a class="cs-toc__link" href="#ch07"><span class="cs-toc__num">07</span><span class="cs-toc__text">制作の進め方と、生成AIの使い方</span></a></li>
+              <li><a class="cs-toc__link" href="#ch08"><span class="cs-toc__num">08</span><span class="cs-toc__text">公開後の見直し：前後で比べる</span></a></li>
+              <li><a class="cs-toc__link" href="#ch09"><span class="cs-toc__num">09</span><span class="cs-toc__text">指摘をうのみにせず、根拠で判断する</span></a></li>
+              <li><a class="cs-toc__link" href="#ch10"><span class="cs-toc__num">10</span><span class="cs-toc__text">実際の店舗で運用するなら</span></a></li>
+            </ol>
+          </details>
+        </nav>
       </div>
     </section>
 
@@ -80,7 +118,7 @@
     <section class="cs-section">
       <div class="container">
         <p class="cs-num">01</p>
-        <h2 class="cs-title">誰の、どんな迷いを解くか</h2>
+        <h2 id="ch01" class="cs-title">誰の、どんな迷いを解くか</h2>
 
         <h3 class="cs-subtitle">想定したクライアントの課題</h3>
         <ul class="cs-list">
@@ -117,7 +155,7 @@
     <section class="cs-section cs-section--sand">
       <div class="container">
         <p class="cs-num">02</p>
-        <h2 class="cs-title">何を成果とするか（KPIの想定）</h2>
+        <h2 id="ch02" class="cs-title">何を成果とするか（KPIの想定）</h2>
         <p class="cs-text">「予約サイトに頼らず、自社で予約を集める」という目標を、公開後に計測できる数字に分けました。数値は公開前に置く仮の目標で、最初の1か月の実績をもとに見直す前提です。</p>
         <p class="cs-scroll-hint" aria-hidden="true">← 表は横にスクロールできます →</p>
         <div class="cs-table-wrap" tabindex="0" role="region" aria-label="KPIの想定（横スクロール）">
@@ -140,7 +178,7 @@
     <section class="cs-section">
       <div class="container">
         <p class="cs-num">03</p>
-        <h2 class="cs-title">読む順番で、気持ちを動かす</h2>
+        <h2 id="ch03" class="cs-title">読む順番で、気持ちを動かす</h2>
         <p class="cs-text">スマホで上から読み進める人の気持ちの変化に合わせて、セクションの順番を決めました。前のセクションで生まれた疑問に、次のセクションが答える並びです。</p>
         <ol class="cs-flow">
           <li><span class="cs-flow__name">ファーストビュー</span><span class="cs-flow__role">何のお店か・なぜここか・いくらかを数秒で伝える（選ばれる理由を3つ、価格、安心材料）</span></li>
@@ -164,7 +202,7 @@
     <section class="cs-section cs-section--sand">
       <div class="container">
         <p class="cs-num">04</p>
-        <h2 class="cs-title">「整う」を、色と余白で表す</h2>
+        <h2 id="ch04" class="cs-title">「整う」を、色と余白で表す</h2>
         <p class="cs-text">30〜40代の女性が仕事帰りに安心して通える、落ち着いた上質さを目指しました。派手さよりも、ゆっくり呼吸できるような余白を大切にしています。</p>
 
         <h3 class="cs-subtitle">色</h3>
@@ -203,7 +241,7 @@
     <section class="cs-section">
       <div class="container">
         <p class="cs-num">05</p>
-        <h2 class="cs-title">誤解を生まない言葉を選ぶ</h2>
+        <h2 id="ch05" class="cs-title">誤解を生まない言葉を選ぶ</h2>
         <p class="cs-text">整体やボディケアの広告は、効果を言い切る表現や医療と誤解される表現に注意が必要です。景品表示法や医療に関する広告の考え方を踏まえ、魅力は保ったまま言い換えました。</p>
         <p class="cs-scroll-hint" aria-hidden="true">← 表は横にスクロールできます →</p>
         <div class="cs-table-wrap" tabindex="0" role="region" aria-label="表現の見直し例（横スクロール）">
@@ -227,7 +265,7 @@
     <section class="cs-section cs-section--sand">
       <div class="container">
         <p class="cs-num">06</p>
-        <h2 class="cs-title">誰にとっても、速く、使いやすく</h2>
+        <h2 id="ch06" class="cs-title">誰にとっても、速く、使いやすく</h2>
         <ul class="cs-metrics">
           <li class="cs-metric"><span class="cs-metric__value">156<small>KB</small></span><span class="cs-metric__label">Webフォントの読み込み量<br>（809KB → 156KB）</span></li>
           <li class="cs-metric"><span class="cs-metric__value">281<small>KB</small></span><span class="cs-metric__label">画像の読み込み量・パソコン<br>（506KB → 281KB）</span></li>
@@ -263,7 +301,7 @@
     <section class="cs-section">
       <div class="container">
         <p class="cs-num">07</p>
-        <h2 class="cs-title">制作の進め方と、生成AIの使い方</h2>
+        <h2 id="ch07" class="cs-title">制作の進め方と、生成AIの使い方</h2>
         <p class="cs-text">初版は約3時間で制作しました。生成AIには「作業」を任せ、「何を、なぜ、どこまで」の判断は自分で行う分担にしています。</p>
         <ol class="cs-flow cs-flow--process">
           <li><span class="cs-flow__name">課題と構成の整理<span class="cs-flow__time">約30分</span></span><span class="cs-flow__role">ターゲットと「予約をためらう4つの理由」を整理し、セクションの順番を決める。AIには競合サロンによくある訴求の洗い出しを手伝ってもらう</span></li>
@@ -280,7 +318,7 @@
     <section class="cs-section cs-section--sand">
       <div class="container">
         <p class="cs-num">08</p>
-        <h2 class="cs-title">公開後の見直し：前後で比べる</h2>
+        <h2 id="ch08" class="cs-title">公開後の見直し：前後で比べる</h2>
         <p class="cs-text">公開後に実機の幅で見直し、気になった点を直しました。見た目の好みではなく、「予約までの迷いが減るか」「速くなるか」で判断しています。</p>
 
         <h3 class="cs-subtitle">スマホのファーストビュー</h3>
@@ -316,7 +354,7 @@
     <section class="cs-section">
       <div class="container">
         <p class="cs-num">09</p>
-        <h2 class="cs-title">指摘をうのみにせず、根拠で判断する</h2>
+        <h2 id="ch09" class="cs-title">指摘をうのみにせず、根拠で判断する</h2>
         <p class="cs-text">完成後、別のAI（Gemini）に「トップクラスの制作会社の納品前チェック」の視点でレビューを4回依頼しました。指摘は1件ずつ実際のコードで確認し、効果がないもの・逆効果になるものは理由を添えて見送っています。</p>
         <p class="cs-scroll-hint" aria-hidden="true">← 表は横にスクロールできます →</p>
         <div class="cs-table-wrap" tabindex="0" role="region" aria-label="レビューの採否（横スクロール）">
@@ -350,7 +388,7 @@
     <section class="cs-section cs-section--sand">
       <div class="container">
         <p class="cs-num">10</p>
-        <h2 class="cs-title">実際の店舗で運用するなら</h2>
+        <h2 id="ch10" class="cs-title">実際の店舗で運用するなら</h2>
         <ul class="cs-list">
           <li><strong>撮影</strong>：実際のスタジオとトレーナーで撮影し、写真の信頼感を高める</li>
           <li><strong>予約システムとの連携</strong>：空き枠を実際の予約状況と連動させ、LINE公式アカウントにつなぐ</li>
@@ -361,6 +399,12 @@
       </div>
     </section>
   </main>
+
+  <!-- 目次へ戻る：目次より下を読んでいる間だけ表示（main.js） -->
+  <a href="#toc" class="cs-totop" aria-label="目次へ戻る">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 19V5M6 11l6-6 6 6"/></svg>
+    <span class="cs-totop__text" aria-hidden="true">目次</span>
+  </a>
 
   <footer class="site-footer site-footer--simple">
     <div class="container">
