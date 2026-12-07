@@ -14,17 +14,26 @@
   var mobileNav = document.getElementById('mobileNav');
   var menuOpen = false;
 
-  /* --- ヘッダー背景・スマホ固定ボタン --- */
+  /* --- ヘッダー背景 --- */
   function onScroll() {
-    var y = window.scrollY;
-    if (header) header.classList.toggle('is-scrolled', y > 20 || menuOpen);
-    if (fixedCta && reserve) {
-      var nearForm = reserve.getBoundingClientRect().top < window.innerHeight;
-      fixedCta.classList.toggle('is-shown', y > 500 && !nearForm);
-    }
+    if (header) header.classList.toggle('is-scrolled', window.scrollY > 20 || menuOpen);
   }
   window.addEventListener('scroll', onScroll, { passive: true });
   onScroll();
+
+  /* --- スマホ固定ボタン ---
+     ヒーローの予約ボタンが画面に見えていない間だけ表示し、予約フォームのセクションが見えている間は隠す。
+     （位置の計算はブラウザに任せる IntersectionObserver を使い、スクロールのたびに計測しない） */
+  var heroCta = document.querySelector('.hero__cta');
+  if (fixedCta && heroCta && reserve && 'IntersectionObserver' in window) {
+    var seen = { hero: true, reserve: false }; // 判定が出るまでは隠しておく
+    var ctaIo = new IntersectionObserver(function (entries) {
+      entries.forEach(function (e) { seen[e.target === heroCta ? 'hero' : 'reserve'] = e.isIntersecting; });
+      fixedCta.classList.toggle('is-shown', !seen.hero && !seen.reserve);
+    });
+    ctaIo.observe(heroCta);
+    ctaIo.observe(reserve);
+  }
 
   /* --- スマホメニュー --- */
   function setMenu(open) {
