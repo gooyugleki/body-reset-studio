@@ -154,6 +154,8 @@ main:focus { outline: none; } /* スキップ先（操作する要素ではな�
 .section--sand { background: var(--c-sand); }
 .section--forest { background: var(--c-forest); color: var(--c-ivory); }
 .section--flush-top { padding-top: 0; }
+/* 次が写真の背景のセクション（予約）のとき：明るい余白が帯のように広く見えるため、下の余白を詰める（スマホと同じ96px） */
+.section--tight-bottom { padding-bottom: 96px; }
 
 /* --- 見出し --- */
 .section-head { text-align: center; }
