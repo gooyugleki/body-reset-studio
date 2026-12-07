@@ -67,12 +67,12 @@ tools/subset-fonts.js   … Webフォントを「使っている文字だけ」�
 ```
 
 ### 文章を変えたら：フォントの再生成（重要）
-Webフォントは、ページで使っている文字だけを「書体×太さ」ごとに切り出し、`public/assets/fonts/` から配信しています（809KB → 255KB、外部サーバーへの接続なし）。
+Webフォントは、元のフォント（Google Fonts の配布元）から、ページで使っている文字だけを「書体×太さ」ごとに切り出し、`public/assets/fonts/` から配信しています。日本語の書体はページごとに作ります（トップページ：809KB → 156KB、外部サーバーへの接続なし）。必要なもの：Node.js と Playwright、Python 3 と fonttools（`pip install fonttools brotli`）。
 **文章を書き換えたら、必ず `node tools/subset-fonts.js` を実行してください。** 実行しないと、新しく増えた文字だけ別のフォントで表示されます。
 WordPress などの CMS に組み込み、文章を頻繁に更新する運用になる場合は、各HTMLの `<!-- fonts:start -->`〜`<!-- fonts:end -->` を、スクリプト冒頭のコメントにある通常の読み込み（Google Fonts・全文字）に戻してください。
 
 ### CSS・JS を変えたら：読み込みURLの日付を更新
-CSS・JS はブラウザに1週間保存されます。変更したら、各HTMLの `style.css?v=20261207` / `main.js?v=20261207` の日付を新しくしてください（再訪問した人にもすぐ反映されます）。
+CSS・JS はブラウザに1週間保存されます。変更したら、各HTMLの `style.css?v=20261207-2` / `main.js?v=20261207-2` の日付（同じ日に2回目なら -2 のように）を新しくしてください（再訪問した人にもすぐ反映されます）。
 
 下層ページを作るときも `style.css` を読み込めば、同じボタン（`.btn`）・見出し（`.section-title`）・カード類がそのまま使えます。
 WordPress の場合は `style.css` をテーマのCSSとして読み込み、ヘッダー／フッターを `header.php`／`footer.php` に分けます。

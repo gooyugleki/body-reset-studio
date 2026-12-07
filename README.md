@@ -15,7 +15,7 @@ public/                 … 公開されるファイル（Netlify はこの中�
   _headers              … Netlify のレスポンスヘッダー（検索除外・キャッシュ等）
   assets/               … CSS・JavaScript・画像
   llms.txt / robots.txt / sitemap.xml
-tools/subset-fonts.js   … Webフォントを「使っている文字だけ」に絞るスクリプト
+tools/subset-fonts.js   … Webフォントを「使っている文字だけ」に絞るスクリプト（tools/build-fonts.py を呼び出す）
 docs/                   … 組み込みガイド・画像生成プロンプト（公開されない）
 netlify.toml            … Netlify の設定（公開フォルダ = public）
 ```
@@ -24,9 +24,10 @@ netlify.toml            … Netlify の設定（公開フォルダ = public）
 `main` ブランチに変更を反映すると、Netlify が自動で公開します（数十秒〜1分程度）。
 
 ## 文章を変えたら（重要）
-Webフォントはページで使っている文字だけを切り出して、サイト内（public/assets/fonts/）から配信しています。文章を書き換えたら、次を実行してから反映してください。CSS・JS を変えたときは、HTML内の `?v=日付` も更新します。
+Webフォントは、元のフォントからページで使っている文字だけを切り出して、サイト内（public/assets/fonts/）から配信しています。日本語の書体はページごと、見出し用の明朝体は見出しの文字だけです。**文章や見出しを書き換えたら、次を実行してから反映してください**（実行しないと、新しく増えた文字だけ別のフォントで表示されます）。CSS・JS を変えたときは、HTML内の `?v=日付` も更新します。
 
 ```
-npm i playwright   # 初回のみ
-node tools/subset-fonts.js
+npm i playwright              # 初回のみ
+pip install fonttools brotli  # 初回のみ（フォントの切り出しに使う）
+node tools/subset-fonts.js    # 元のフォントは初回に tools/.font-src/ へ自動で取得
 ```

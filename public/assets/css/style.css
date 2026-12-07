@@ -303,7 +303,7 @@ a[href^="tel:"], .site-footer__tel { white-space: nowrap; }   /* 電話番号を
 .hero__inner { max-width: calc(1280px + var(--gutter) * 2); margin-inline: auto; }
 .hero__visual { position: relative; }
 .hero__frame { aspect-ratio: 1 / 1; overflow: hidden; }
-/* スマホ：写真の下側（手元）まで見せ、文字のカードは人物にかからない位置まで下げる */
+/* スマホ：写真の下側（手元とマシン）まで見せる。文字は写真に重ねず、写真の下に置く */
 .hero__img { object-position: center 88%; }
 .hero__img { animation: hero-zoom 8s ease-out forwards; }
 @keyframes hero-zoom { from { transform: scale(1.08); } to { transform: scale(1); } }
@@ -311,8 +311,9 @@ a[href^="tel:"], .site-footer__tel { white-space: nowrap; }   /* 電話番号を
 
 .hero__body {
   position: relative;
-  margin: -28px 20px 0;
-  padding: 32px 24px 36px;
+  margin: 0 20px;
+  padding: 36px 24px;
+  /* タブレットでは写真に重ねるカードになるため、背景色を持たせておく（スマホでは地の色と同じ） */
   background: rgba(250, 247, 242, .95);
 }
 .hero__eyebrow { font-family: var(--f-en); font-style: italic; font-size: 18px; letter-spacing: .05em; color: var(--c-terra-text); margin-bottom: 20px; }
