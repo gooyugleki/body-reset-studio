@@ -856,7 +856,8 @@ a:focus-visible, button:focus-visible, summary:focus-visible { outline: 2px soli
   font-family: var(--f-en); font-size: 11px; letter-spacing: .05em;
   transition: background-color .3s, border-color .3s;
 }
-.social__link:hover { background: var(--c-terra); border-color: var(--c-terra); }
+/* 色が変わるのはリンク（a）のときだけ。準備中の span は押せないので変えない */
+a.social__link:hover { background: var(--c-terra); border-color: var(--c-terra); }
 .social__link svg { width: 16px; height: 16px; fill: none; stroke: currentColor; stroke-width: 1.5; }
 
 .site-footer__bottom {
